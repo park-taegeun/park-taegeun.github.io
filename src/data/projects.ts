@@ -81,7 +81,7 @@ export const PROJECTS: Project[] = [
     glance: {
       metric: 'macro F1 0.83',
       metricCond: '4종 소리 분류 · 평가 703클립 · 최종 모델 오프라인 값',
-      verb: '센서부터 카카오톡 알림까지 실기기로 연결했고, 평가셋 누수 79건을 찾아 정확도를 바로잡았습니다.',
+      verb: '센서부터 카카오톡 알림까지 실기기로 연결했고, 평가셋 중 학습 데이터와 겹친 79건을 뺀 정확도를 원 수치와 함께 표기했습니다.',
       jobTags: ['AI 엔지니어', '임베디드/IoT'],
     },
     previewImage: {
