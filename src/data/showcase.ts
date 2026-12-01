@@ -56,7 +56,7 @@ export const SHOWCASE: ShowcaseItem[] = [
     steps: ['소리 감지 시 2초 녹음과 거리 센서 값 전송', '서버가 4종 분류 후 소리별 발송 규칙 판정', '텍스트 알림 → 사진·음성 자막'],
     results: [
       { text: '4종 소리 분류 macro F1 0.83 (평가 703클립, 최종 모델 오프라인 값)', mark: 'macro F1 0.83' },
-      { text: '평가셋 누수 79건을 찾아 정확도 정정' },
+      { text: '평가셋 겹침 79건을 뺀 정확도를 원 수치와 함께 표기' },
       { text: '사진·자막 알림 10.4~11.0초 (목표 15초, 노크 n=3)' },
     ],
     tech: ['ESP32-S3', 'TensorFlow(YAMNet)', 'Flask', 'React', 'Kakao API', 'Claude Code'],

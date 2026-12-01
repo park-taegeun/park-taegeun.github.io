@@ -64,7 +64,7 @@ export const PRINCIPLES: Principle[] = [
     highlight: '조건을 바꿔 다시 측정한 뒤에',
     evidence: [
       { label: '음성 연구 · 시드 3개 재측정', project: 'voice', tab: 'tone', anchor: 'check-0' },
-      { label: '띵동 · 평가셋 누수 79건', project: 'ddingdong', anchor: 'check-0' },
+      { label: '띵동 · 평가셋 겹침 79건', project: 'ddingdong', anchor: 'check-0' },
     ],
   },
   {
