@@ -134,10 +134,9 @@ export const TIMELINE: TimelineGroup[] = [
       },
       {
         title: '멀티모달 LLM 음성 연구',
-        org: '정부 R&D 과제 · 학부연구생 참여',
-        period: '2026.06 ~',
-        ongoing: true,
-        note: '짧은 발화 받아쓰기 환각 진단, 목소리 어조를 LLM에 전달하는 오디오 모듈 검증',
+        org: '정부 R&D 과제 · 학부연구생 참여 · 2026.12 종료',
+        period: '2026.06 ~ 12',
+        note: '짧은 발화 받아쓰기 환각 진단, 목소리 어조를 LLM에 전달하는 오디오 모듈 검증. 연구노트 34쪽으로 정리하고 마침',
         project: 'voice',
       },
       {
