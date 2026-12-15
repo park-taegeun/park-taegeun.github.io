@@ -13,7 +13,7 @@
 <rect x="690" y="157" width="128" height="32" rx="16" fill="#0E7C86" stroke="#0E7C86" stroke-width="2" opacity="1"/>
 <text x="754" y="180" font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', 'Noto Sans CJK KR', sans-serif" font-size="19" font-weight="700" fill="#FFFFFF" text-anchor="middle">참여</text>
 <text x="395" y="220" font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', 'Noto Sans CJK KR', sans-serif" font-size="21" font-weight="500" fill="#101A2C" text-anchor="start">받아쓰기 환각 진단 (2026.06 ~ 07)</text>
-<text x="395" y="252" font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', 'Noto Sans CJK KR', sans-serif" font-size="21" font-weight="500" fill="#101A2C" text-anchor="start">어조 모듈 (2026.07 ~ 진행 중)</text>
+<text x="395" y="252" font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', 'Noto Sans CJK KR', sans-serif" font-size="21" font-weight="500" fill="#101A2C" text-anchor="start">어조 모듈 (2026.07 ~ 12)</text>
 <path d="M850,205 C930,205 930,355 990,355" fill="none" stroke="#586173" stroke-width="2.5" marker-end="url(#ah)"/>
 <rect x="50" y="300" width="230" height="110" rx="12" fill="#EEF1F5" stroke="#DCE1E9" stroke-width="2" opacity="1"/>
 <text x="70" y="348" font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', 'Noto Sans CJK KR', sans-serif" font-size="26" font-weight="700" fill="#101A2C" text-anchor="start">영상</text>
