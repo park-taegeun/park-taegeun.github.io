@@ -94,7 +94,7 @@ export const SHOWCASE: ShowcaseItem[] = [
     listMeta: '정부 R&D 과제 · 2026.06 ~ 12',
     ownership: '참여',
     chips: ['정부 R&D 과제 학부연구생', '2026.06 ~ 12'],
-    role: '음성 분석 파트의 실험 설계, 결과 검증과 해석, 랩미팅 발표 14회. 모델 본체와 융합 구조는 팀 담당',
+    role: '음성 분석 파트의 실험 설계, 결과 검증과 해석, 랩미팅 발표. 모델 본체와 융합 구조는 팀 담당',
     summary: '멀티모달 LLM(Gemma 4)이 짧은 발화를 받아쓸 때 생기는 환각과, 텍스트에 남지 않는 목소리 어조 전달 문제를 실험',
     summaryMark: '짧은 발화를 받아쓸 때 생기는 환각',
     background: [
