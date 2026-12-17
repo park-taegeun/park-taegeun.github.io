@@ -42,6 +42,16 @@ export function scrollToId(id: string, opts: { offset?: number } = {}): void {
   el.focus({ preventScroll: true })
 }
 
+/** 위쪽 이미지가 늦게 불러와져 목표 위치가 밀렸으면 한 번 더 맞춘다. 이미 맞거나 숨은 요소면 움직이지 않는다. */
+export function realignToId(id: string, opts: { offset?: number } = {}): void {
+  const offset = opts.offset ?? NAV_OFFSET
+  const el = document.getElementById(id)
+  if (!el || el.offsetParent === null) return
+  if (Math.abs(el.getBoundingClientRect().top - offset) <= 48) return
+  if (lenis) lenis.scrollTo(el, { offset: -offset })
+  else window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - offset, behavior: 'smooth' })
+}
+
 /** 라우트 전환 직후 최상단 복귀 (전환 연출은 P4에서 대체) */
 export function scrollToTopImmediate(): void {
   if (lenis) lenis.scrollTo(0, { immediate: true })

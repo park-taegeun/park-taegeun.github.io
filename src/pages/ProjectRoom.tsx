@@ -26,7 +26,7 @@ import Lightbox from '../components/room/Lightbox'
 import Reveal from '../components/room/Reveal'
 import { PROJECTS, type ProjectKey } from '../data/projects'
 import { ROOMS, type EvidenceItem, type RoomData, type Track } from '../data/rooms'
-import { scrollToId } from '../lib/lenis'
+import { realignToId, scrollToId } from '../lib/lenis'
 import { EASE_DEFAULT, prefersReducedMotion } from '../lib/motion'
 import { crossfadeToRoom, exitRoom } from '../lib/signature'
 
@@ -88,7 +88,22 @@ export default function ProjectRoom() {
   useEffect(() => {
     if (!hash) return
     const t = window.setTimeout(() => scrollToId(hash), 450)
-    return () => window.clearTimeout(t)
+    // 휴대폰에서 위쪽 이미지가 이동 중에 불러와지면 목표가 밀린다. 사용자가 직접 스크롤하지 않았을 때만 한 번 더 맞춘다
+    let touched = false
+    const mark = () => {
+      touched = true
+    }
+    const events = ['wheel', 'touchstart', 'keydown'] as const
+    const startWatch = window.setTimeout(() => events.forEach((e) => window.addEventListener(e, mark, { passive: true })), 500)
+    const t2 = window.setTimeout(() => {
+      if (!touched) realignToId(hash)
+    }, 2000)
+    return () => {
+      window.clearTimeout(t)
+      window.clearTimeout(startWatch)
+      window.clearTimeout(t2)
+      events.forEach((e) => window.removeEventListener(e, mark))
+    }
   }, [hash, key, tabParam])
 
   // 현재 읽는 블록(목차 강조)

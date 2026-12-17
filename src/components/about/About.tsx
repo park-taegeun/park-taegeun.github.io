@@ -234,7 +234,7 @@ function TimelineEntry({ item }: { item: TimelineItem }) {
         // 같은 정부 R&D 묶음의 하위 줄: 기간은 부모와 같아 비워 두고, 들여 쓴 세로선으로 위계를 보인다
         <div className={`${grid} mt-2.5`}>
           <span aria-hidden className="hidden sm:block" />
-          <ul className="border-l-2 pl-3.5 flex flex-col gap-2.5" style={{ borderColor: 'var(--color-line-strong)' }} aria-label={`${item.title}과 같은 묶음`}>
+          <ul className="border-l-2 pl-3.5 flex flex-col gap-2.5" style={{ borderColor: 'var(--color-line-strong)' }} aria-label="같은 정부 R&D 묶음">
             {item.children.map((c) => (
               <TimelineChildEntry key={c.title} child={c} />
             ))}

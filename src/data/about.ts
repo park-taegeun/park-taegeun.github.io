@@ -26,7 +26,7 @@ export const PROFILE: Profile = {
   headline: 'AI가 만든 결과를 끝까지 검증하고, 운영하면서 고칩니다.',
   headlineEmphasis: '끝까지 검증하고',
   intro: [
-    '정부 R&D 과제 3건에서 파트를 맡았고, 메인인 멀티모달 LLM 음성 실험에서는 발화 길이와 시드를 바꿔 결과를 다시 측정하고 틀린 결론은 철회했습니다.',
+    '정부 R&D 과제에서 멀티모달 LLM의 음성 실험을 맡아, 발화 길이와 시드를 바꿔 결과를 다시 측정하고 틀린 결론은 철회했습니다.',
     '졸업작품과 개인 위키 프로젝트에서는 구현을 AI 코딩 에이전트에 맡기고, 저는 작업 범위를 정하고 결과를 실측과 테스트로 검증했습니다.',
     'AI가 실수해도 사고로 이어지지 않도록 차단 장치를 만들고, 판단 과정은 결정 기록과 개발 일지로 남깁니다.',
   ],
@@ -65,6 +65,7 @@ export const PRINCIPLES: Principle[] = [
     evidence: [
       { label: '음성 연구 · 시드 3개 재측정', project: 'voice', tab: 'tone', anchor: 'check-0' },
       { label: '띵동 · 평가셋 겹침 79건', project: 'ddingdong', anchor: 'check-0' },
+      { label: '유해 표현 분류 · 뺀 중간 점수 다시 넣기', project: 'voice', anchor: 'coresearch' },
     ],
   },
   {
@@ -153,7 +154,7 @@ export const TIMELINE: TimelineGroup[] = [
           {
             tag: '같은 과제 공동 연구 · 학회 포스터 4인 중 3저자',
             title: 'KcELECTRA를 이용한 한국어 유해표현 분류',
-            note: '2026 한국디지털콘텐츠학회 추계종합학술대회 포스터(2026.11.20 발표, 논문집 389쪽 B4-04). 발표 뒤 평가에서 뺀 중간 점수 문장의 판정을 이어서 분석',
+            note: '2026 한국디지털콘텐츠학회 추계종합학술대회 포스터(2026.11.20 발표, 논문집 389쪽 B4-04). 발표 뒤 평가에서 뺀 중간 점수 문장의 판정을 이어서 분석(맡은 부분)',
             project: 'voice',
             anchor: 'coresearch',
           },
