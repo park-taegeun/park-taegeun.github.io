@@ -65,6 +65,7 @@ export const PRINCIPLES: Principle[] = [
     evidence: [
       { label: '음성 연구 · 시드 3개 재측정', project: 'voice', tab: 'tone', anchor: 'check-0' },
       { label: '띵동 · 평가셋 겹침 79건', project: 'ddingdong', anchor: 'check-0' },
+      { label: '유해 표현 분류 · 뺀 중간 점수 다시 넣기', project: 'voice', anchor: 'coresearch' },
     ],
   },
   {
@@ -112,6 +113,17 @@ export interface TimelineItem {
   anchor?: string
   /** 상세가 없는 항목(PICKL)은 랜딩 앵커로 */
   anchorId?: string
+  /** 같은 정부 R&D 묶음의 하위 줄(같은 과제 공동 연구 · 서브 과제). 기간은 부모와 같아 따로 적지 않는다 */
+  children?: TimelineChild[]
+}
+
+export interface TimelineChild {
+  /** 위계 표시(예: 같은 과제 공동 연구, 서브 · 과제명) */
+  tag: string
+  title: string
+  note: string
+  project?: ProjectKey
+  anchor?: string
 }
 
 export interface TimelineGroup {
@@ -134,18 +146,33 @@ export const TIMELINE: TimelineGroup[] = [
       },
       {
         title: '멀티모달 LLM 음성 연구',
-        org: '정부 R&D 과제 · 학부연구생 참여 · 2026.12 종료',
+        org: '정부 R&D 메인 과제 · 학부연구생 참여 · 2026.12 종료',
         period: '2026.06 ~ 12',
         note: '짧은 발화 받아쓰기 환각 진단, 목소리 어조를 LLM에 전달하는 오디오 모듈 검증. 연구노트 34쪽으로 정리하고 마침',
         project: 'voice',
-      },
-      {
-        title: 'KcELECTRA를 이용한 한국어 유해표현 분류',
-        org: '음성 연구와 같은 정부 과제 · 연구실 공동 연구 참여 · 학회 포스터 4인 중 3저자',
-        period: '2026.11',
-        note: '2026 한국디지털콘텐츠학회 추계종합학술대회 포스터 발표(2026.11.20, 논문집 389쪽 B4-04). 중간 점수를 뺀 이진 분류에서 TF-IDF 기준 모델보다 정확도 5.71%p 높음',
-        project: 'voice',
-        anchor: 'coresearch',
+        children: [
+          {
+            tag: '같은 과제 공동 연구 · 학회 포스터 4인 중 3저자',
+            title: 'KcELECTRA를 이용한 한국어 유해표현 분류',
+            note: '2026 한국디지털콘텐츠학회 추계종합학술대회 포스터(2026.11.20 발표, 논문집 389쪽 B4-04). 발표 뒤 평가에서 뺀 중간 점수 문장의 판정을 이어서 분석(맡은 부분)',
+            project: 'voice',
+            anchor: 'coresearch',
+          },
+          {
+            tag: '서브 · 웹툰 저작권 옵트아웃 과제',
+            title: '캐릭터 검색 파트',
+            note: '연구실 모델을 재현한 뒤 처음 보는 캐릭터와 다른 작품까지 넓혀 범용 이미지 모델과 비교',
+            project: 'voice',
+            anchor: 'subresearch',
+          },
+          {
+            tag: '서브 · 한국형 돔 미디어 과제',
+            title: '좌석별 시각 자극 탐지 파트',
+            note: '설계로만 있던 좌석별 화면 전환·해상도 차이 탐지를 도구로 만들고 합성 영상으로 검증',
+            project: 'voice',
+            anchor: 'subresearch',
+          },
+        ],
       },
       {
         title: '띵동 · 청각장애인 1인 가구를 위한 현관 소리 알림 시스템',

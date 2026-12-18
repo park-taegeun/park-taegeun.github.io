@@ -26,7 +26,7 @@ import Lightbox from '../components/room/Lightbox'
 import Reveal from '../components/room/Reveal'
 import { PROJECTS, type ProjectKey } from '../data/projects'
 import { ROOMS, type EvidenceItem, type RoomData, type Track } from '../data/rooms'
-import { scrollToId } from '../lib/lenis'
+import { realignToId, scrollToId } from '../lib/lenis'
 import { EASE_DEFAULT, prefersReducedMotion } from '../lib/motion'
 import { crossfadeToRoom, exitRoom } from '../lib/signature'
 
@@ -88,7 +88,22 @@ export default function ProjectRoom() {
   useEffect(() => {
     if (!hash) return
     const t = window.setTimeout(() => scrollToId(hash), 450)
-    return () => window.clearTimeout(t)
+    // 휴대폰에서 위쪽 이미지가 이동 중에 불러와지면 목표가 밀린다. 사용자가 직접 스크롤하지 않았을 때만 한 번 더 맞춘다
+    let touched = false
+    const mark = () => {
+      touched = true
+    }
+    const events = ['wheel', 'touchstart', 'keydown'] as const
+    const startWatch = window.setTimeout(() => events.forEach((e) => window.addEventListener(e, mark, { passive: true })), 500)
+    const t2 = window.setTimeout(() => {
+      if (!touched) realignToId(hash)
+    }, 2000)
+    return () => {
+      window.clearTimeout(t)
+      window.clearTimeout(startWatch)
+      window.clearTimeout(t2)
+      events.forEach((e) => window.removeEventListener(e, mark))
+    }
   }, [hash, key, tabParam])
 
   // 현재 읽는 블록(목차 강조)
@@ -387,6 +402,43 @@ export default function ProjectRoom() {
                     </div>
                   )}
                 </div>
+                {r.follow && (
+                  // 공동 연구 전체와 본인이 맡은 후속 부분을 헤어라인으로 나눈다. 수치 카드는 본문 옆(데스크톱)·아래(휴대폰)
+                  <div className={`mt-5 pt-5 border-t border-line ${r.follow.results ? 'md:grid md:grid-cols-[minmax(0,1fr)_240px] md:gap-6 md:items-start' : ''}`}>
+                    <div>
+                      <p className="font-body font-semibold text-signal text-[12.5px]">{r.follow.label}</p>
+                      <p className="font-body text-text-sub text-[14.5px] leading-[1.8] mt-2 max-w-[70ch] break-keep">
+                        <RichText text={r.follow.body} lines={false} />
+                      </p>
+                    </div>
+                    {r.follow.results && (
+                      <dl className="mt-4 md:mt-0 grid gap-px bg-line" style={{ border: '1px solid var(--color-line)', borderRadius: 8, overflow: 'hidden' }}>
+                        {r.follow.results.map((x) => (
+                          <div key={x.label} className="bg-base px-4 py-4">
+                            <dt className="font-mono font-semibold text-navy text-[18px] leading-[1.2] tracking-[-0.02em] tabular-nums break-keep">{x.value}</dt>
+                            <dd className="m-0 mt-1.5">
+                              <span className="block font-body font-semibold text-ink text-[13px] leading-[1.5] break-keep">{x.label}</span>
+                              <span className="block font-body text-text-muted text-[12px] leading-[1.55] mt-1 break-keep">{x.cond}</span>
+                            </dd>
+                          </div>
+                        ))}
+                      </dl>
+                    )}
+                  </div>
+                )}
+                {r.parts && (
+                  <div className="mt-5 grid gap-px bg-line md:grid-cols-2" style={{ border: '1px solid var(--color-line)', borderRadius: 8, overflow: 'hidden' }}>
+                    {r.parts.map((p) => (
+                      <div key={p.title} className="bg-base px-4 py-4 sm:px-5">
+                        <p className="font-body text-text-muted text-[12px] leading-[1.5] break-keep">{p.label}</p>
+                        <p className="font-body font-bold text-ink text-[14.5px] mt-1 break-keep">{p.title}</p>
+                        <p className="font-body text-text-sub text-[14px] leading-[1.75] mt-2 break-keep">
+                          <RichText text={p.body} lines={false} />
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
             ))}
             <div className="mt-6">

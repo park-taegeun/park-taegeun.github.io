@@ -3,7 +3,7 @@
 import { motion } from 'framer-motion'
 import { type ReactNode } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { PRINCIPLES, PROFILE, TIMELINE, type EvidenceLink, type Principle, type TimelineGroup, type TimelineItem } from '../../data/about'
+import { PRINCIPLES, PROFILE, TIMELINE, type EvidenceLink, type Principle, type TimelineChild, type TimelineGroup, type TimelineItem } from '../../data/about'
 import { projectByKey } from '../../data/projects'
 import { scrollToId } from '../../lib/lenis'
 import { onImgError } from '../../lib/placeholder'
@@ -230,6 +230,35 @@ function TimelineEntry({ item }: { item: TimelineItem }) {
           {body}
         </div>
       )}
+      {item.children && (
+        // 같은 정부 R&D 묶음의 하위 줄: 기간은 부모와 같아 비워 두고, 들여 쓴 세로선으로 위계를 보인다
+        <div className={`${grid} mt-2.5`}>
+          <span aria-hidden className="hidden sm:block" />
+          <ul className="border-l-2 pl-3.5 flex flex-col gap-2.5" style={{ borderColor: 'var(--color-line-strong)' }} aria-label="같은 정부 R&D 묶음">
+            {item.children.map((c) => (
+              <TimelineChildEntry key={c.title} child={c} />
+            ))}
+          </ul>
+        </div>
+      )}
+    </li>
+  )
+}
+
+function TimelineChildEntry({ child }: { child: TimelineChild }) {
+  const navigate = useNavigate()
+  const open = () => {
+    if (child.project) void crossfadeToRoom(projectByKey(child.project), navigate, child.anchor ? `#${child.anchor}` : '')
+  }
+  return (
+    <li>
+      <button type="button" onClick={open} className="group/c w-full text-left">
+        <span className="block font-body font-semibold text-signal text-[11.5px] leading-[1.5]">{child.tag}</span>
+        <span className="block font-body font-bold text-ink text-[13.5px] leading-[1.45] mt-0.5 group-hover/c:underline underline-offset-4">{child.title}</span>
+        <span className="block font-body text-text-sub text-[12.5px] leading-[1.6] mt-0.5 max-w-[62ch]">
+          {child.note} <span aria-hidden className="text-signal">→</span>
+        </span>
+      </button>
     </li>
   )
 }
