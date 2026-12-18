@@ -247,18 +247,38 @@ function TimelineEntry({ item }: { item: TimelineItem }) {
 
 function TimelineChildEntry({ child }: { child: TimelineChild }) {
   const navigate = useNavigate()
-  const open = () => {
-    if (child.project) void crossfadeToRoom(projectByKey(child.project), navigate, child.anchor ? `#${child.anchor}` : '')
+  const tag = <span className="block font-body font-semibold text-signal text-[11.5px] leading-[1.5]">{child.tag}</span>
+  if (child.project) {
+    const open = () => {
+      void crossfadeToRoom(projectByKey(child.project!), navigate, child.anchor ? `#${child.anchor}` : '')
+    }
+    return (
+      <li>
+        <button type="button" onClick={open} className="group/c w-full text-left">
+          {tag}
+          <span className="block font-body font-bold text-ink text-[13.5px] leading-[1.45] mt-0.5 group-hover/c:underline underline-offset-4">{child.title}</span>
+          <span className="block font-body text-text-sub text-[12.5px] leading-[1.6] mt-0.5 max-w-[62ch]">
+            {child.note} <span aria-hidden className="text-signal">→</span>
+          </span>
+        </button>
+      </li>
+    )
   }
+  // 상세 페이지가 없는 서브 과제 파트: 다른 프로젝트 페이지로 보내지 않고 그 자리에서 펼친다
   return (
     <li>
-      <button type="button" onClick={open} className="group/c w-full text-left">
-        <span className="block font-body font-semibold text-signal text-[11.5px] leading-[1.5]">{child.tag}</span>
-        <span className="block font-body font-bold text-ink text-[13.5px] leading-[1.45] mt-0.5 group-hover/c:underline underline-offset-4">{child.title}</span>
-        <span className="block font-body text-text-sub text-[12.5px] leading-[1.6] mt-0.5 max-w-[62ch]">
-          {child.note} <span aria-hidden className="text-signal">→</span>
-        </span>
-      </button>
+      {tag}
+      <span className="block font-body font-bold text-ink text-[13.5px] leading-[1.45] mt-0.5">{child.title}</span>
+      <span className="block font-body text-text-sub text-[12.5px] leading-[1.6] mt-0.5 max-w-[62ch]">{child.note}</span>
+      {child.detail && (
+        <details className="group/d mt-1">
+          <summary className="cursor-pointer list-none inline-flex items-center gap-1 font-body font-semibold text-signal text-[12px] [&::-webkit-details-marker]:hidden">
+            자세히
+            <span aria-hidden className="transition-transform group-open/d:rotate-90">›</span>
+          </summary>
+          <p className="font-body text-text-sub text-[13px] leading-[1.75] mt-1.5 max-w-[66ch] break-keep">{child.detail}</p>
+        </details>
+      )}
     </li>
   )
 }

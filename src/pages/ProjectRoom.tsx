@@ -426,19 +426,6 @@ export default function ProjectRoom() {
                     )}
                   </div>
                 )}
-                {r.parts && (
-                  <div className="mt-5 grid gap-px bg-line md:grid-cols-2" style={{ border: '1px solid var(--color-line)', borderRadius: 8, overflow: 'hidden' }}>
-                    {r.parts.map((p) => (
-                      <div key={p.title} className="bg-base px-4 py-4 sm:px-5">
-                        <p className="font-body text-text-muted text-[12px] leading-[1.5] break-keep">{p.label}</p>
-                        <p className="font-body font-bold text-ink text-[14.5px] mt-1 break-keep">{p.title}</p>
-                        <p className="font-body text-text-sub text-[14px] leading-[1.75] mt-2 break-keep">
-                          <RichText text={p.body} lines={false} />
-                        </p>
-                      </div>
-                    ))}
-                  </div>
-                )}
               </div>
             ))}
             <div className="mt-6">
