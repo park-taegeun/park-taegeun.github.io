@@ -211,7 +211,7 @@ function TimelineEntry({ item }: { item: TimelineItem }) {
       {item.org && <p className="font-body text-text-muted text-[12.5px] leading-[1.5] mt-1">{item.org}</p>}
       {item.note && (
         <p className="font-body text-text-sub text-[13px] leading-[1.6] mt-1 max-w-[64ch]">
-          {item.note} {linked && <span aria-hidden className="text-signal">→</span>}
+          {item.note}{linked && '\u00a0'}{linked && <span aria-hidden className="text-signal">→</span>}
         </p>
       )}
     </div>
@@ -231,10 +231,10 @@ function TimelineEntry({ item }: { item: TimelineItem }) {
         </div>
       )}
       {item.children && (
-        // 같은 정부 R&D 묶음의 하위 줄: 기간은 부모와 같아 비워 두고, 들여 쓴 세로선으로 위계를 보인다
+        // 하위 줄(정부 R&D 묶음, 연구 실적): 기간은 부모와 같아 비워 두고, 들여 쓴 세로선으로 위계를 보인다
         <div className={`${grid} mt-2.5`}>
           <span aria-hidden className="hidden sm:block" />
-          <ul className="border-l-2 pl-3.5 flex flex-col gap-2.5" style={{ borderColor: 'var(--color-line-strong)' }} aria-label="같은 정부 R&D 묶음">
+          <ul className="border-l-2 pl-3.5 flex flex-col gap-2.5" style={{ borderColor: 'var(--color-line-strong)' }} aria-label={item.childrenLabel ?? '같은 정부 R&D 묶음'}>
             {item.children.map((c) => (
               <TimelineChildEntry key={c.title} child={c} />
             ))}
@@ -258,7 +258,7 @@ function TimelineChildEntry({ child }: { child: TimelineChild }) {
           {tag}
           <span className="block font-body font-bold text-ink text-[13.5px] leading-[1.45] mt-0.5 group-hover/c:underline underline-offset-4">{child.title}</span>
           <span className="block font-body text-text-sub text-[12.5px] leading-[1.6] mt-0.5 max-w-[62ch]">
-            {child.note} <span aria-hidden className="text-signal">→</span>
+            {child.note}{'\u00a0'}<span aria-hidden className="text-signal">→</span>
           </span>
         </button>
       </li>
